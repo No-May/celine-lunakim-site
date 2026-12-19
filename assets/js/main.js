@@ -19,6 +19,11 @@
       document.body.classList.toggle("no-scroll", open);
     });
 
+    // close on outside click
+    document.addEventListener("click", (event) => {
+      if (siteNav.classList.contains("is-open") && !siteNav.contains(event.target) && !navToggle.contains(event.target)) closeNav();
+    });
+
     siteNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeNav);
     });

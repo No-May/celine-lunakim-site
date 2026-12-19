@@ -36,3 +36,17 @@ Le fichier `_headers` configure automatiquement les en-têtes HTTP recommandés 
 ```bash
 python3 -m http.server 8080
 ```
+
+## Préservation du référencement (Google Images & Pinterest)
+
+Les images de Céline génèrent l'essentiel de son trafic. Pour ne rien perdre lors de la bascule du domaine vers Cloudflare Pages :
+
+1. **Redirections 301 (_redirects)** : chaque ancienne URL WordPress d'image reprise (/wp-content/uploads/AAAA/MM/...) et chaque ancien slug d'article (avec et sans slash final) redirige en 301 vers sa nouvelle adresse. Google et Pinterest transfèrent ainsi l'autorité des épingles et des résultats Google Images.
+2. **Sitemap images (sitemap.xml)** : toutes les pages et leurs images sont déclarées avec titre et légende, et référencées dans robots.txt. Après la bascule, soumettre le sitemap dans Google Search Console.
+3. **Balises** : canonical, Open Graph (og:image pour Pinterest), textes alternatifs descriptifs et dimensions explicites sur chaque image.
+
+### Récupérer 100 % des vues images
+- Avant la bascule, exporter depuis **Google Search Console → Performances → Type de recherche : Image** (et depuis **Pinterest Analytics**) la liste des URLs d'images et de pages les plus vues.
+- Pour chaque URL absente du _redirects : soit ajouter une ligne 301 (/wp-content/uploads/... /assets/img/....webp 301), soit créer un **miroir statique** au même chemin /wp-content/uploads/... avec l'image ré-encodée sans métadonnées (même pipeline Pillow), ce qui garde l'URL exacte des épingles Pinterest.
+- Cloudflare Pages accepte jusqu'à 2 000 redirections statiques ; au-delà, utiliser le miroir statique ou les Bulk Redirects Cloudflare.
+- Ne jamais réimporter le dossier uploads brut de l'ancien serveur : seulement des images vérifiées et ré-encodées.
