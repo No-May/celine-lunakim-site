@@ -1486,3 +1486,82 @@ button {
   .intro-actions .btn { width: 100%; }
   .clients-section { padding: 38px 0 40px; }
 }
+
+/* Luminous sliding parallax hero + EVJF portrait bottom framing */
+.img-bottom { object-position: center bottom; }
+
+.hero-light {
+  background: #e5dfd7;
+  color: var(--ink);
+  min-height: 540px;
+}
+
+.hero-img-light {
+  object-position: right center;
+  filter: none;
+}
+
+.hero-overlay-light {
+  background: linear-gradient(
+    95deg,
+    rgba(235, 229, 221, 0.9) 0%,
+    rgba(235, 229, 221, 0.72) 44%,
+    rgba(235, 229, 221, 0.14) 76%,
+    rgba(235, 229, 221, 0) 100%
+  );
+}
+
+.hero-content-light {
+  max-width: 760px;
+  padding: 84px 20px 78px;
+}
+
+.hero-eyebrow-light {
+  color: var(--gold-dark);
+}
+
+.hero-title-light {
+  color: var(--ink);
+  text-shadow: none;
+  margin-bottom: 14px;
+}
+
+.hero-title-light em {
+  color: var(--gold-dark);
+}
+
+.hero-pillars {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-dark);
+  margin: 0 0 18px;
+}
+
+.hero-text-light {
+  color: var(--ink-muted);
+  text-shadow: none;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 599px) {
+  .hero-light {
+    min-height: 500px;
+  }
+  .hero-overlay-light {
+    background: linear-gradient(
+      180deg,
+      rgba(235, 229, 221, 0.88) 0%,
+      rgba(235, 229, 221, 0.76) 62%,
+      rgba(235, 229, 221, 0.38) 100%
+    );
+  }
+  .hero-content-light {
+    padding: 52px 18px 54px;
+  }
+  .hero-pillars {
+    font-size: 0.78rem;
+    letter-spacing: 0.11em;
+    line-height: 1.5;
+  }
+}
