@@ -4,24 +4,32 @@
 
   // 1. Mobile Navigation Drawer
   const navToggle = document.querySelector("[data-nav-toggle]");
+  const navToggleLabel = document.querySelector("[data-nav-toggle-label]");
   const siteNav = document.querySelector("[data-site-nav]");
 
   if (navToggle && siteNav) {
     const closeNav = () => {
       siteNav.classList.remove("is-open");
       navToggle.setAttribute("aria-expanded", "false");
+      if (navToggleLabel) navToggleLabel.textContent = "Menu";
       document.body.classList.remove("no-scroll");
     };
 
     navToggle.addEventListener("click", () => {
       const open = siteNav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (navToggleLabel) navToggleLabel.textContent = open ? "Fermer" : "Menu";
       document.body.classList.toggle("no-scroll", open);
     });
 
-    // close on outside click
     document.addEventListener("click", (event) => {
-      if (siteNav.classList.contains("is-open") && !siteNav.contains(event.target) && !navToggle.contains(event.target)) closeNav();
+      if (
+        siteNav.classList.contains("is-open") &&
+        !siteNav.contains(event.target) &&
+        !navToggle.contains(event.target)
+      ) {
+        closeNav();
+      }
     });
 
     siteNav.querySelectorAll("a").forEach((link) => {
@@ -36,7 +44,39 @@
     });
   }
 
-  // 2. Portfolio Category Filtering
+  // 2. Smooth Sliding Hero Parallax (desktop & mobile, respects reduced motion)
+  const parallaxImg = document.querySelector("[data-parallax-hero]");
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (parallaxImg && !reducedMotion) {
+    const heroSection = parallaxImg.closest(".hero");
+    let ticking = false;
+
+    const updateParallax = () => {
+      ticking = false;
+      if (!heroSection) return;
+      const rect = heroSection.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const maxShift = Math.min(90, heroSection.offsetHeight * 0.14);
+      const progress = Math.max(-1, Math.min(1, -rect.top / Math.max(1, heroSection.offsetHeight)));
+      const shiftY = Math.round(progress * maxShift * 10) / 10;
+      parallaxImg.style.transform = "translate3d(0, " + shiftY + "px, 0)";
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateParallax);
+        }
+      },
+      { passive: true }
+    );
+    updateParallax();
+  }
+
+  // 3. Portfolio Category Filtering
   const filterButtons = document.querySelectorAll("[data-filter]");
   const portfolioItems = document.querySelectorAll("[data-category]");
 
@@ -59,7 +99,7 @@
     });
   }
 
-  // 3. Accessible Lightbox (DOM textContent / attributes only)
+  // 4. Accessible Lightbox (DOM textContent / attributes only)
   const lightbox = document.querySelector("[data-lightbox]");
   const triggers = Array.from(document.querySelectorAll("[data-lightbox-trigger]"));
 
