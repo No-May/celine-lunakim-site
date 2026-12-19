@@ -1565,3 +1565,12 @@ button {
     line-height: 1.5;
   }
 }
+
+/* Hero photo: gentle parallax, max 108% height, no over-zoom */
+.hero-light .hero-img-light { top: -4%; height: 108%; object-position: center center; }
+.hero-light .hero-overlay-light { background: linear-gradient(95deg, rgba(246,240,232,0.86) 0%, rgba(246,240,232,0.66) 42%, rgba(246,240,232,0.12) 72%, rgba(246,240,232,0) 100%); }
+@media (max-width: 599px) {
+  .hero-light .hero-img-light { object-position: 70% center; }
+  .hero-light .hero-overlay-light { background: linear-gradient(180deg, rgba(246,240,232,0.88) 0%, rgba(246,240,232,0.74) 65%, rgba(246,240,232,0.4) 100%); }
+}
+.img-crown { object-position: center 42%; }

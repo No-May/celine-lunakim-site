@@ -57,7 +57,7 @@
       if (!heroSection) return;
       const rect = heroSection.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const maxShift = Math.min(90, heroSection.offsetHeight * 0.3);
+      const maxShift = 22;
       const progress = Math.max(-1, Math.min(1, -rect.top / Math.max(1, heroSection.offsetHeight)));
       const shiftY = Math.round(progress * maxShift * 10) / 10;
       parallaxImg.style.transform = "translate3d(0, " + shiftY + "px, 0)";
