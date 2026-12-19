@@ -352,7 +352,7 @@ button {
 .hero-content {
   position: relative;
   z-index: 1;
-  padding: 88px 0 76px;
+  padding: 88px 20px 76px;
   max-width: 700px;
 }
 
@@ -1281,9 +1281,9 @@ html, body { overflow-x: clip; }
 @media (max-width: 599px) {
   :root { --header-h: 66px; }
   .container { padding: 0 18px; }
-  .brand-logo { height: 40px; }
+  .brand-logo { height: 44px; }
   .hero { min-height: 0; }
-  .hero-content { padding: 64px 0 56px; }
+  .hero-content { padding: 64px 18px 56px; }
   .hero-title { font-size: 2.35rem; }
   .hero-text { font-size: 1rem; }
   .hero-actions { flex-direction: column; }
