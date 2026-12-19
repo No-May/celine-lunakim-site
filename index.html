@@ -12,8 +12,8 @@
   <meta property="og:title" content="Céline Lunakim | Ateliers créatifs DIY & Animations événementielles">
   <meta property="og:description" content="Activités créatives sur-mesure pour vos événements sur Lyon et toute la France : ateliers DIY, EVJF, baby shower, entreprises, collectivités et décoration événementielle.">
   <meta property="og:url" content="https://www.celine-lunakim.com/">
-  <meta property="og:image" content="https://www.celine-lunakim.com/assets/img/hero-editorial.webp">
-  <meta property="og:image:alt" content="Table fleurie aux bougies et fleurs séchées — ateliers créatifs et scénographie par Céline Lunakim">
+  <meta property="og:image" content="https://www.celine-lunakim.com/assets/img/hero-banniere-officielle.webp">
+  <meta property="og:image:alt" content="Bannière Céline Lunakim — Ateliers créatifs et animations évènementielles">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/css/fonts.css">
@@ -47,36 +47,30 @@
 
   <main id="contenu">
     <!-- 1. SLIDING PARALLAX HERO (CLEAN PHOTO, ZERO EMBEDDED TEXT) -->
-    <section id="accueil" class="hero">
-      <div class="hero-media">
-        <img class="hero-img" data-parallax-hero src="assets/img/hero-editorial.webp" alt="Table fleurie aux bougies et fleurs séchées illustrant l'univers poétique de Céline Lunakim à Lyon" width="1162" height="1022">
-        <div class="hero-overlay"></div>
+    <section id="accueil" class="banner-hero" data-parallax-wrap>
+      <div class="banner-frame">
+        <img class="banner-img" data-parallax-hero src="assets/img/hero-banniere-officielle.webp" alt="Céline Lunakim — Ateliers créatifs et animations évènementielles pour particuliers, entreprises, collectivités et retail, fleurs séchées" width="1920" height="640" fetchpriority="high">
       </div>
-      <div class="container hero-content">
-        <span class="eyebrow hero-eyebrow">Lyon &amp; toute la France &middot; Depuis 2017</span>
-        <h1 class="hero-title">Ateliers créatifs <em>DIY</em> &amp; animations événementielles</h1>
-        <p class="hero-text">Des parenthèses poétiques, végétales et sur-mesure pour vos événements d'entreprise, collectivités, EVJF, baby showers et scénographies fleuries.</p>
-        <div class="hero-actions">
+    </section>
+    <section class="intro-band">
+      <div class="container intro-inner">
+        <span class="eyebrow">Lyon &amp; toute la France &middot; Depuis 2017</span>
+        <h1 class="intro-title">Ateliers créatifs DIY &amp; animations évènementielles</h1>
+        <p class="intro-text">Des parenthèses poétiques, végétales et sur-mesure pour les particuliers, entreprises, collectivités et le retail.</p>
+        <div class="intro-actions">
           <a class="btn btn-primary" href="contact.html">Demander un devis</a>
-          <a class="btn btn-outline-light" href="ateliers-creatifs.html">Découvrir les ateliers</a>
+          <a class="btn btn-outline" href="ateliers-creatifs.html">Découvrir les ateliers</a>
         </div>
       </div>
     </section>
 
     <!-- TRUST STRIP -->
-    <div class="trust-strip" aria-label="Références clients">
-      <div class="container trust-inner">
-        <p class="trust-label">Ils m'ont fait confiance</p>
-        <ul class="trust-list">
-          <li>Galeries Lafayette</li>
-          <li>Printemps</li>
-          <li>Grand Hôtel-Dieu</li>
-          <li>Axa Assistance</li>
-          <li>Nouvelles Galeries d'Annecy</li>
-          <li>Villes &amp; Collectivités</li>
-        </ul>
+    <section class="clients-section" aria-labelledby="clients-title-home">
+      <div class="container">
+        <h2 id="clients-title-home" class="section-title clients-title">Ils nous ont fait confiance</h2>
+        <img class="clients-logos" src="assets/img/clients-logos.webp" alt="Logos des clients de Céline Lunakim : Foire de Lyon, France Bleu, AXA, GL events, SNCF, Grand Hôtel-Dieu, Galeries Lafayette, Printemps, Ville de Lyon, Villeurbanne, Feyzin, Novotel, Caisse d'Épargne, Merck, Audi, Crédit Mutuel et d'autres entreprises et collectivités" width="1600" height="1232" loading="lazy">
       </div>
-    </div>
+    </section>
 
     <!-- 2. UNIVERS & PRESTATIONS -->
     <section id="prestations" class="section">
