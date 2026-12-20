@@ -1585,3 +1585,15 @@ button {
 .article-content figcaption { font-size: 0.86rem; color: var(--ink-soft); margin-top: 8px; }
 .article-content blockquote { margin: 24px 0; padding: 16px 22px; background: var(--bg-alt); border-left: 3px solid var(--gold); border-radius: var(--radius-sm); font-style: italic; color: var(--ink-muted); }
 .article-content a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+/* LOGO v2 + 7 tabs */
+.brand-logo { height: 54px; width: auto; }
+@media (min-width: 1024px) {
+  .brand-logo { height: 66px; }
+  .site-nav { gap: 2px; }
+  .nav-link { padding: 8px 11px; font-size: 0.92rem; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav-link { padding: 8px 8px; font-size: 0.86rem; }
+  .brand-logo { height: 54px; }
+}
