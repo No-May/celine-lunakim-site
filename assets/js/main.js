@@ -180,4 +180,70 @@
       if (event.key === "ArrowRight") renderSlide(getVisibleTriggers(), activeIndex + 1);
     });
   }
+
+  // 5. Blog Category Filtering & Pagination (18 per page, hidden attribute only)
+  const blogGrid = document.querySelector("[data-blog-grid]");
+  if (blogGrid) {
+    const cards = Array.from(blogGrid.querySelectorAll("[data-blog-card]"));
+    const filterBtns = Array.from(document.querySelectorAll("[data-blog-filter]"));
+    const countEl = document.querySelector("[data-blog-count]");
+    const prevBtn = document.querySelector("[data-page-prev]");
+    const nextBtn = document.querySelector("[data-page-next]");
+    const infoEl = document.querySelector("[data-page-info]");
+    const pagNav = document.querySelector("[data-blog-pagination]");
+    const PER_PAGE = 18;
+    let activeCat = "all";
+    let page = 1;
+
+    const renderBlog = () => {
+      const matched = cards.filter((c) => {
+        if (activeCat === "all") return true;
+        const cats = (c.getAttribute("data-cats") || "").split(",");
+        return cats.indexOf(activeCat) !== -1;
+      });
+      const total = matched.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+      if (page > totalPages) page = totalPages;
+      const start = (page - 1) * PER_PAGE;
+      const end = Math.min(total, start + PER_PAGE);
+
+      cards.forEach((c) => { c.hidden = true; });
+      matched.slice(start, end).forEach((c) => { c.hidden = false; });
+
+      if (countEl) {
+        countEl.textContent = total === 0
+          ? "Aucun article dans cette catégorie."
+          : "Affichage de " + (start + 1) + " à " + end + " sur " + total + " articles";
+      }
+      if (infoEl) infoEl.textContent = "Page " + page + " sur " + totalPages;
+      if (prevBtn) prevBtn.disabled = page <= 1;
+      if (nextBtn) nextBtn.disabled = page >= totalPages;
+      if (pagNav) pagNav.hidden = totalPages <= 1;
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.getAttribute("data-blog-filter") || "all";
+        page = 1;
+        filterBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderBlog();
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (page > 1) { page -= 1; renderBlog(); blogGrid.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        page += 1; renderBlog(); blogGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    renderBlog();
+  }
 })();

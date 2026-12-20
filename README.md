@@ -50,3 +50,9 @@ Les images de Céline génèrent l'essentiel de son trafic. Pour ne rien perdre 
 - Pour chaque URL absente du _redirects : soit ajouter une ligne 301 (/wp-content/uploads/... /assets/img/....webp 301), soit créer un **miroir statique** au même chemin /wp-content/uploads/... avec l'image ré-encodée sans métadonnées (même pipeline Pillow), ce qui garde l'URL exacte des épingles Pinterest.
 - Cloudflare Pages accepte jusqu'à 2 000 redirections statiques ; au-delà, utiliser le miroir statique ou les Bulk Redirects Cloudflare.
 - Ne jamais réimporter le dossier uploads brut de l'ancien serveur : seulement des images vérifiées et ré-encodées.
+
+## Import complet du blog (188 articles, 2017–2026)
+
+- **188 articles statiques** générés dans \`blog/<slug>.html\` avec nettoyage HTML strict par liste blanche et index filtrable/paginé (\`blog/index.html\`).
+- **1 988 images uniques** ré-encodées en WebP sans métadonnées dans \`assets/img/blog/\`.
+- **\`_redirects\` (1 980 règles 301)** : respecte la limite Cloudflare Pages de 2 000 règles statiques (9 pages principales + 376 slugs des 188 articles avec et sans \`/\` + 1 595 images prioritaires dont les 188 images à la une). Pour les ~393 images de corps d'articles les plus anciennes au-delà de cette limite, utiliser Cloudflare Bulk Redirects ou un miroir statique si Google Search Console indique du trafic dessus.

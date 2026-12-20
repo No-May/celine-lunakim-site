@@ -1574,3 +1574,14 @@ button {
   .hero-light .hero-overlay-light { background: linear-gradient(180deg, rgba(246,240,232,0.88) 0%, rgba(246,240,232,0.74) 65%, rgba(246,240,232,0.4) 100%); }
 }
 .img-crown { object-position: center 42%; }
+
+/* Blog filters, pagination & rich article images */
+.blog-count { text-align: center; font-size: 0.9rem; color: var(--ink-soft); margin: -12px 0 28px; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 44px; flex-wrap: wrap; }
+.pagination-info { font-size: 0.95rem; font-weight: 600; color: var(--ink-muted); }
+.pagination-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.article-content img { border-radius: var(--radius-md); margin: 22px auto; box-shadow: var(--shadow-sm); max-height: 680px; width: auto; max-width: 100%; height: auto; }
+.article-content figure { margin: 24px 0; text-align: center; }
+.article-content figcaption { font-size: 0.86rem; color: var(--ink-soft); margin-top: 8px; }
+.article-content blockquote { margin: 24px 0; padding: 16px 22px; background: var(--bg-alt); border-left: 3px solid var(--gold); border-radius: var(--radius-sm); font-style: italic; color: var(--ink-muted); }
+.article-content a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 3px; }
