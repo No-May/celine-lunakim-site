@@ -1,0 +1,9 @@
+{
+  "name": "celine-lunakim-site",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./dist-site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

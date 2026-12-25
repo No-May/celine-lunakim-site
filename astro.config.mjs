@@ -26,7 +26,8 @@ async function getAdapter() {
       );
   }
 
-  if (process.env.CF_PAGES || process.env.WORKERS_CI) return cloudflare();
+  // Le déploiement public (Cloudflare Pages / Workers Assets) publie uniquement le dossier statique dist-site/.
+  // On prérend toujours avec Node pour éviter que miniflare échoue sur node:async_hooks / node:fs.
   return nodeStandalone();
 }
 
