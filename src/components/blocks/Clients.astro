@@ -1,0 +1,24 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { assetUrl } from "../../lib/paths";
+
+interface Props {
+  site: Record<string, any>;
+  headingId?: string;
+}
+const { site, headingId = "clients-title" } = Astro.props;
+---
+<section class="clients-section" aria-labelledby={headingId}>
+  <div class="container">
+    <h2 id={headingId} class="section-title clients-title" data-tina-field={tinaField(site, "clients_title")}>{site.clients_title}</h2>
+    <img
+      class="clients-logos"
+      src={assetUrl(site.clients_image)}
+      alt={site.clients_image_alt || ""}
+      width="1600"
+      height="1232"
+      loading="lazy"
+      data-tina-field={tinaField(site, "clients_image")}
+    />
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+interface Props { block: Record<string, any> }
+const { block } = Astro.props;
+---
+<section class="section">
+  <div class="container">
+    <div class="process-grid" aria-label={block.ariaLabel || "Étapes"}>
+      {(block.steps || []).map((step) => (
+        <div class="process-step">
+          <div class="process-num">{step.num}</div>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

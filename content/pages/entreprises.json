@@ -1,0 +1,105 @@
+{
+  "seo": {
+    "title": "Ateliers créatifs Entreprises : Team building, Séminaires & Retail — Céline Lunakim",
+    "description": "Animations créatives DIY et ateliers RSE sur-mesure pour entreprises à Lyon et partout en France : team building, séminaires, retail, inaugurations et arbres de Noël (8 à 670 participants).",
+    "ogImage": "/assets/img/service-ateliers.webp",
+    "ogImageAlt": "Team building créatif en entreprise animé par Céline Lunakim à Lyon"
+  },
+  "blocks": [
+    {
+      "_template": "pageHeader",
+      "breadcrumb": "Entreprises",
+      "eyebrow": "Offre B2B & Retail",
+      "title": "Ateliers créatifs & animations pour entreprises",
+      "lead": "Fédérez vos équipes, animez vos points de vente et offrez une expérience mémorable à vos clients ou collaborateurs — de 8 à 670 participants sur Lyon et toute la France."
+    },
+    {
+      "_template": "clients"
+    },
+    {
+      "_template": "cardGrid",
+      "layout": "services",
+      "cards": [
+        {
+          "tag": "Cohésion & QVT",
+          "title": "Team building & séminaires",
+          "description": "Une pause créative et bienveillante pour stimuler l'esprit d'équipe, déconnecter des écrans et repartir avec une création durable.",
+          "image": "/assets/img/service-ateliers.webp",
+          "imageAlt": "Collaborateurs réunis autour d'un atelier team building créatif",
+          "imageCrop": "img-center",
+          "items": [
+            "Formats de 45 min à 2h30, dans vos locaux ou sur votre lieu de séminaire",
+            "Kokedama, terrarium, aquarelle, broderie ou composition florale",
+            "Encadrement fluide pour petits comités comme grands groupes"
+          ],
+          "chips": [],
+          "links": []
+        },
+        {
+          "tag": "Expérience client",
+          "title": "Animations retail & inaugurations",
+          "description": "Attirez et fidélisez vos visiteurs lors de lancements de produits, ventes privées, journées presse ou animations en centre commercial.",
+          "image": "/assets/img/portfolio-installation.webp",
+          "imageAlt": "Animation créative et scénographie pour boutique et centre commercial",
+          "imageCrop": "img-center",
+          "items": [
+            "Ateliers en flux continu (15 à 30 min par participant)",
+            "Créations personnalisées aux couleurs et à l'identité de votre marque",
+            "Vitrines illustrées & scénographies de pop-up stores sur-mesure"
+          ],
+          "chips": [],
+          "links": []
+        },
+        {
+          "tag": "RSE & Temps forts",
+          "title": "Démarche RSE & arbres de Noël",
+          "description": "Des animations engagées et chaleureuses pour vos Semaines du Développement Durable, CSE et fêtes de fin d'année.",
+          "image": "/assets/img/portfolio-noel.webp",
+          "imageAlt": "Atelier couronne de Noël et démarches RSE en entreprise",
+          "imageCrop": "img-center",
+          "items": [
+            "Ateliers green, zéro déchet et végétaux de saison",
+            "Arbres de Noël pour les collaborateurs et leurs familles",
+            "Prestation 100 % clé en main : matériel, installation et rangement inclus"
+          ],
+          "chips": [],
+          "links": []
+        }
+      ],
+      "eyebrow": "",
+      "title": "",
+      "lead": "",
+      "centered": false,
+      "altBackground": false
+    },
+    {
+      "_template": "about",
+      "eyebrow": "Logistique clé en main",
+      "title": "Un accompagnement fluide de A à Z",
+      "image": "/assets/img/atelier-terrarium-participants.webp",
+      "imageAlt": "Participants présentant leurs terrariums réalisés en atelier",
+      "imageCrop": "img-portrait",
+      "paragraphs": [
+        "Habituée aux exigences des agences événementielles, des grands magasins et des directions communication/RH depuis 2017, je m'adapte à vos contraintes de planning, d'espace et de flux."
+      ],
+      "stats": [
+        {
+          "value": "8 à 670",
+          "label": "Participants accueillis"
+        },
+        {
+          "value": "100 %",
+          "label": "Matériel fourni"
+        },
+        {
+          "value": "France",
+          "label": "Basée à Lyon, mobile"
+        }
+      ],
+      "ctaLabel": "Recevoir une proposition entreprise",
+      "ctaHref": "",
+      "ctaMailto": true,
+      "altBackground": true
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "seo": {
+    "title": "Ateliers créatifs Collectivités : Mairies, Médiathèques & Festivals — Céline Lunakim",
+    "description": "Animations créatives intergénérationnelles et éco-responsables pour mairies, médiathèques, centres culturels et événements locaux autour de Lyon et en région.",
+    "ogImage": "/assets/img/blog-saint-priest.webp",
+    "ogImageAlt": "Atelier d'art végétal éco-responsable animé pour la ville de Saint-Priest"
+  },
+  "blocks": [
+    {
+      "_template": "pageHeader",
+      "breadcrumb": "Collectivités",
+      "eyebrow": "Territoires, culture & lien social",
+      "title": "Ateliers créatifs pour collectivités & lieux culturels",
+      "lead": "Mairies, médiathèques, maisons de quartier et festivals : des animations accessibles, intergénérationnelles et éco-responsables qui rassemblent tous les publics."
+    },
+    {
+      "_template": "cardGrid",
+      "layout": "services",
+      "cards": [
+        {
+          "tag": "Transition écologique",
+          "title": "Événements nature & zéro déchet",
+          "description": "Sensibilisez les habitants de manière ludique lors de vos marchés aux plantes, semaines du développement durable ou festivals éco-citoyens.",
+          "image": "/assets/img/blog-saint-priest.webp",
+          "imageAlt": "Atelier zéro déchet au festival Récup et Fabrik de la ville de Saint-Priest",
+          "imageCrop": "img-portrait",
+          "items": [
+            "Art végétal, mini-terrariums et matériaux naturels/recyclés",
+            "Pédagogie douce adaptée aux enfants dès 6 ans, adultes et seniors",
+            "Réalisé pour Saint-Priest (Récup & Fabrik) et Feyzin (Marché aux plantes)"
+          ],
+          "chips": [],
+          "links": []
+        },
+        {
+          "tag": "Culture & proximité",
+          "title": "Médiathèques & centres culturels",
+          "description": "Des ateliers clés en main autour du papier, de la botanique, de l'aquarelle ou des saisons pour enrichir votre programmation culturelle.",
+          "image": "/assets/img/blog-feyzin-terrarium.webp",
+          "imageAlt": "Création de mini-terrarium lors d'une animation municipale",
+          "imageCrop": "img-center",
+          "items": [
+            "Sessions sur inscription (12 à 15 places) ou accueil en continu",
+            "Ateliers parents-enfants, vacances scolaires et rendez-vous seniors",
+            "Expérience éprouvée en médiathèques (dont Villeurbanne)"
+          ],
+          "chips": [],
+          "links": []
+        },
+        {
+          "tag": "Temps forts locaux",
+          "title": "Fêtes de quartier & saisons",
+          "description": "Animez vos braderies de printemps, marchés de Noël, fêtes des mères ou inaugurations d'espaces publics avec un stand esthétique et chaleureux.",
+          "image": "/assets/img/blog-salaise-oiseaux.webp",
+          "imageAlt": "Suspensions printanières en métal doré embossé",
+          "imageCrop": "img-center",
+          "items": [
+            "Embossage doré, couronnes hivernales, créations fleuries",
+            "Stand autonome, matériel complet fourni et gestion fluide du public",
+            "Devis administratif clair et accompagnement dédié aux équipes municipales"
+          ],
+          "chips": [],
+          "links": []
+        }
+      ],
+      "eyebrow": "",
+      "title": "",
+      "lead": "",
+      "centered": false,
+      "altBackground": false,
+      "footerCtaLabel": "Découvrir les retours en images sur le blog",
+      "footerCtaHref": "blog/index.html"
+    },
+    {
+      "_template": "cta",
+      "eyebrow": "Votre programmation",
+      "title": "Un projet d'animation pour votre commune ou médiathèque ?",
+      "lead": "Partagez-moi votre thématique, vos dates et le public attendu : je vous propose des formats sur-mesure, intergénérationnels et faciles à mettre en place.",
+      "primaryCtaLabel": "Demander un devis collectivité",
+      "primaryCtaMailto": true,
+      "primaryCtaHref": "",
+      "secondaryCtaLabel": "Page Contact",
+      "secondaryCtaHref": "contact.html",
+      "secondaryCtaExternal": false,
+      "checklistTitle": "Exemples récents en collectivité",
+      "checklistItems": [
+        "<strong>Ville de Feyzin :</strong> Marché aux plantes — ateliers mini-terrarium dès 6 ans",
+        "<strong>Ville de Saint-Priest :</strong> Festival Récup & Fabrik — 2 sessions complètes art végétal zéro déchet",
+        "<strong>Médiathèque de Villeurbanne :</strong> Animations créatives hivernales complètes"
+      ],
+      "showSocials": false,
+      "emailNote": "",
+      "zoneNote": ""
+    }
+  ]
+}

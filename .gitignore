@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-site/
+.astro/
+.env
+.env.*
+!.env.example
+public/admin/
+tina/__generated__/.cache/
+.DS_Store
+*.log

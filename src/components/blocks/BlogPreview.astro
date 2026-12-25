@@ -1,0 +1,58 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { assetUrl, blogHref, formatFrenchDate, isoDate, pageHref } from "../../lib/paths";
+import type { BlogPost } from "../../lib/content";
+
+interface Props {
+  block: Record<string, any>;
+  posts: BlogPost[];
+}
+const { block, posts } = Astro.props;
+const featured = (block.posts || []).map((item) => {
+  const found = posts.find((post) => post.slug === item.slug);
+  return {
+    slug: item.slug,
+    title: found?.title || item.slug,
+    date: found?.date || "",
+    category: found?.category || "",
+    excerpt: item.excerpt || found?.excerpt || "",
+    image: item.image || found?.image || "",
+    imageAlt: item.imageAlt || found?.imageAlt || "",
+    imageCrop: item.imageCrop || "img-center",
+  };
+});
+---
+<section id="blog" class="section">
+  <div class="container">
+    <div class="section-head section-head-center">
+      {block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+      <h2 class="section-title" data-tina-field={tinaField(block, "title")}>{block.title}</h2>
+      {block.lead && <p class="section-lead">{block.lead}</p>}
+    </div>
+    <div class="blog-grid">
+      {featured.map((post) => (
+        <article class="blog-card">
+          <a class="blog-media" href={blogHref(post.slug)}>
+            <img class={post.imageCrop} src={assetUrl(post.image)} alt={post.imageAlt} width="900" height="900" loading="lazy" />
+          </a>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span class="blog-badge">{post.category}</span>
+              <time datetime={isoDate(post.date)}>{formatFrenchDate(post.date)}</time>
+            </div>
+            <h3 class="blog-title">
+              <a href={blogHref(post.slug)}>{post.title}</a>
+            </h3>
+            <p class="blog-excerpt">{post.excerpt}</p>
+            <div class="blog-foot">
+              <a class="text-link" href={blogHref(post.slug)}>Lire l'article &rarr;</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="section-cta">
+      <a class="btn btn-outline" href={pageHref("blog")}>{block.ctaLabel || "Voir tous les articles du blog"}</a>
+    </div>
+  </div>
+</section>

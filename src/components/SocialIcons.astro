@@ -1,0 +1,29 @@
+---
+import { assetUrl } from "../lib/paths";
+
+interface Props {
+  site: Record<string, any>;
+  large?: boolean;
+}
+
+const { site, large = false } = Astro.props;
+const email = site.email || "contact@celine-lunakim.com";
+---
+<div class:list={["social-icons", large && "social-icons-lg"]}>
+  <a class="social-btn" href={site.youtube_url} target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube de Céline Lunakim">
+    <img src={assetUrl("/assets/img/icons/youtube.svg")} width="20" height="20" alt="" aria-hidden="true" />
+    {large && <span>YouTube</span>}
+  </a>
+  <a class="social-btn" href={site.pinterest_url} target="_blank" rel="noopener noreferrer" aria-label="Compte Pinterest de Céline Lunakim">
+    <img src={assetUrl("/assets/img/icons/pinterest.svg")} width="20" height="20" alt="" aria-hidden="true" />
+    {large && <span>Pinterest</span>}
+  </a>
+  <a class="social-btn" href={site.instagram_url} target="_blank" rel="noopener noreferrer" aria-label="Compte Instagram de Céline Lunakim">
+    <img src={assetUrl("/assets/img/icons/instagram.svg")} width="20" height="20" alt="" aria-hidden="true" />
+    {large && <span>Instagram</span>}
+  </a>
+  <a class="social-btn" href={`mailto:${email}`} aria-label={`Envoyer un e-mail à ${email}`}>
+    <img src={assetUrl("/assets/img/icons/email.svg")} width="20" height="20" alt="" aria-hidden="true" />
+    {large && <span>E-mail</span>}
+  </a>
+</div>

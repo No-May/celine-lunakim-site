@@ -1,0 +1,28 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { pageHref } from "../../lib/paths";
+
+interface Props {
+  block: Record<string, any>;
+  extraCrumbs?: Array<{ href?: string; label: string }>;
+}
+const { block, extraCrumbs = [] } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href={pageHref("accueil")}>Accueil</a>
+      <span aria-hidden="true">/</span>
+      {extraCrumbs.map((crumb) => (
+        <>
+          {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
+          <span aria-hidden="true">/</span>
+        </>
+      ))}
+      <span data-tina-field={tinaField(block, "breadcrumb")}>{block.breadcrumb}</span>
+    </nav>
+    {block.eyebrow && <span class="eyebrow" data-tina-field={tinaField(block, "eyebrow")}>{block.eyebrow}</span>}
+    <h1 class="section-title" data-tina-field={tinaField(block, "title")}>{block.title}</h1>
+    {block.lead && <p class="section-lead" data-tina-field={tinaField(block, "lead")}>{block.lead}</p>}
+  </div>
+</section>

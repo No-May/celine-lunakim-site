@@ -1,0 +1,16 @@
+---
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBlocks from "../components/PageBlocks.astro";
+import { islands } from "../lib/tina/islands";
+import { getPage, getSite } from "../lib/tina/data";
+
+const site = (await getSite()).data.site;
+const page = (await getPage("contact")).data.page;
+const seo = page.seo || {};
+---
+<BaseLayout site={site} title={seo.title} description={seo.description} canonical="/contact.html" ogImage={seo.ogImage} ogImageAlt={seo.ogImageAlt} current="contact">
+  <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug: "contact" }} primary>
+    <PageBlocks page={page} site={site} />
+  </TinaIsland>
+</BaseLayout>

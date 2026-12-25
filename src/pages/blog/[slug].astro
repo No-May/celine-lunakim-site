@@ -1,0 +1,38 @@
+---
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogArticle from "../../components/BlogArticle.astro";
+import { islands } from "../../lib/tina/islands";
+import { getBlogPost, getBlogPosts, getSite } from "../../lib/tina/data";
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const site = (await getSite()).data.site;
+const posts = await getBlogPosts();
+const result = await getBlogPost(slug || "");
+if (!result) {
+  return Astro.redirect("/404.html");
+}
+const post = result.post;
+const index = posts.findIndex((item) => item.slug === post.slug);
+const prev = index > 0 ? posts[index - 1] : null;
+const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : null;
+---
+<BaseLayout
+  site={site}
+  title={`${post.title} — Blog Céline Lunakim`}
+  description={post.excerpt}
+  canonical={`/blog/${post.slug}.html`}
+  ogImage={post.image}
+  ogImageAlt={post.imageAlt}
+  ogType="article"
+  current="blog"
+>
+  <TinaIsland name="blogPost" wrapper={islands.blogPost.wrapper} params={{ slug: post.slug }} primary>
+    <BlogArticle post={post} tinaBody={result.tinaBody} prev={prev} next={next} />
+  </TinaIsland>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { assetUrl, devisMailto, withBase } from "../../lib/paths";
+import SafeParagraph from "../SafeParagraph.astro";
+
+interface Props {
+  block: Record<string, any>;
+  site: Record<string, any>;
+}
+const { block, site } = Astro.props;
+const mailto = devisMailto(site.email, site.devis_mailto_subject, site.devis_mailto_body);
+const href = block.ctaMailto ? mailto : withBase(block.ctaHref || "contact.html");
+const btnClass = block.ctaMailto ? "btn btn-primary" : "btn btn-dark";
+---
+<section class:list={["section", block.altBackground !== false && "section-alt"]}>
+  <div class="container about-grid">
+    <div class="about-media">
+      <img class={block.imageCrop || "img-center"} src={assetUrl(block.image)} alt={block.imageAlt || ""} width="900" height="900" loading="lazy" data-tina-field={tinaField(block, "image")} />
+    </div>
+    <div>
+      {block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+      <h2 class="section-title" data-tina-field={tinaField(block, "title")}>{block.title}</h2>
+      {(block.paragraphs || []).map((paragraph) => <SafeParagraph text={paragraph} />)}
+      {block.stats?.length > 0 && (
+        <div class="about-stats">
+          {block.stats.map((stat) => (
+            <div>
+              <div class="stat-value">{stat.value}</div>
+              <div class="stat-label">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      )}
+      {block.ctaLabel && <a class={btnClass} href={href}>{block.ctaLabel}</a>}
+    </div>
+  </div>
+</section>

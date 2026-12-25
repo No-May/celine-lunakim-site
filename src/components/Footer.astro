@@ -1,0 +1,43 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { assetUrl, pageHref } from "../lib/paths";
+import SocialIcons from "./SocialIcons.astro";
+
+interface Props {
+  site: Record<string, any>;
+}
+
+const { site } = Astro.props;
+const email = site.email || "contact@celine-lunakim.com";
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src={assetUrl(site.logoFooter || "/assets/img/logo-footer.png")} alt={site.site_name || "Céline Lunakim"} width="115" height="54" loading="lazy" />
+        <p class="footer-desc" data-tina-field={tinaField(site, "footer_description")}>{site.footer_description}</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Navigation</h2>
+        <ul class="footer-links">
+          <li><a href={pageHref("accueil")}>{site.navAccueil || "Accueil"}</a></li>
+          <li><a href={pageHref("ateliers-creatifs")}>{site.navAteliers || "Ateliers créatifs"}</a></li>
+          <li><a href={pageHref("evjf-baby-shower")}>{site.navEvjf || "Evjf & baby shower"}</a></li>
+          <li><a href={pageHref("entreprises")}>{site.navEntreprises || "Entreprises"}</a></li>
+          <li><a href={pageHref("collectivites")}>{site.navCollectivites || "Collectivités"}</a></li>
+          <li><a href={pageHref("blog")}>{site.navBlogFooter || "Blog & actualités"}</a></li>
+          <li><a href={pageHref("contact")}>{site.navContact || "Contact"}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Suivre &amp; écrire</h2>
+        <SocialIcons site={site} />
+        <p class="footer-mail"><a href={`mailto:${email}`}>{email}</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-tina-field={tinaField(site, "footer_copyright")}>{site.footer_copyright}</span>
+      <span data-tina-field={tinaField(site, "footer_note")}>{site.footer_note}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,191 @@
+fragment SiteParts on Site {
+  __typename
+  site_name
+  site_url
+  email
+  zone
+  devisButtonLabel
+  devis_mailto_subject
+  devis_mailto_body
+  youtube_url
+  pinterest_url
+  instagram_url
+  logo
+  logoAlt
+  logoFooter
+  navAccueil
+  navAteliers
+  navEvjf
+  navEntreprises
+  navCollectivites
+  navBlog
+  navContact
+  navBlogFooter
+  footer_description
+  footer_copyright
+  footer_note
+  clients_title
+  clients_image
+  clients_image_alt
+  blogIndexEyebrow
+  blogIndexTitle
+  blogIndexLead
+  blogIndexSeoTitle
+  blogIndexSeoDescription
+}
+
+fragment PageParts on Page {
+  __typename
+  seo {
+    __typename
+    title
+    description
+    ogImage
+    ogImageAlt
+  }
+  blocks {
+    __typename
+    ... on PageBlocksHeroHome {
+      eyebrow
+      titleBefore
+      titleEm
+      titleAfter
+      pillars
+      text
+      image
+      imageAlt
+      imageCrop
+      primaryCtaLabel
+      primaryCtaHref
+      secondaryCtaLabel
+      secondaryCtaHref
+    }
+    ... on PageBlocksPageHeader {
+      breadcrumb
+      eyebrow
+      title
+      lead
+    }
+    ... on PageBlocksClients {
+      note
+    }
+    ... on PageBlocksCardGrid {
+      eyebrow
+      title
+      lead
+      layout
+      centered
+      altBackground
+      cards {
+        __typename
+        tag
+        title
+        description
+        image
+        imageAlt
+        imageCrop
+        items
+        chips
+        links {
+          __typename
+          label
+          href
+        }
+      }
+      footerCtaLabel
+      footerCtaHref
+    }
+    ... on PageBlocksProcess {
+      ariaLabel
+      steps {
+        __typename
+        num
+        title
+        text
+      }
+    }
+    ... on PageBlocksPortfolio {
+      eyebrow
+      title
+      lead
+      items {
+        __typename
+        category
+        categoryLabel
+        title
+        lightboxTitle
+        lightboxSubtitle
+        image
+        imageAlt
+        imageCrop
+      }
+    }
+    ... on PageBlocksAbout {
+      eyebrow
+      title
+      image
+      imageAlt
+      imageCrop
+      paragraphs
+      stats {
+        __typename
+        value
+        label
+      }
+      ctaLabel
+      ctaHref
+      ctaMailto
+      altBackground
+    }
+    ... on PageBlocksBlogPreview {
+      eyebrow
+      title
+      lead
+      ctaLabel
+      posts {
+        __typename
+        slug
+        excerpt
+        image
+        imageAlt
+        imageCrop
+      }
+    }
+    ... on PageBlocksCta {
+      eyebrow
+      title
+      lead
+      primaryCtaLabel
+      primaryCtaMailto
+      primaryCtaHref
+      secondaryCtaLabel
+      secondaryCtaHref
+      secondaryCtaExternal
+      checklistTitle
+      checklistItems
+      showSocials
+      emailNote
+      zoneNote
+    }
+    ... on PageBlocksRichText {
+      eyebrow
+      title
+      body
+      image
+      imageAlt
+      imageCrop
+      altBackground
+    }
+  }
+}
+
+fragment BlogParts on Blog {
+  __typename
+  title
+  date
+  category
+  excerpt
+  image
+  image_alt
+  body
+}

@@ -1,0 +1,17 @@
+---
+import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
+import { assetUrl } from "../../lib/paths";
+
+interface Props { block: Record<string, any> }
+const { block } = Astro.props;
+---
+<section class:list={["section", block.altBackground && "section-alt"]}>
+  <div class="container">
+    {block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+    {block.title && <h2 class="section-title">{block.title}</h2>}
+    {block.image && (
+      <p><img src={assetUrl(block.image)} alt={block.imageAlt || ""} loading="lazy" /></p>
+    )}
+    {block.body && <TinaMarkdown content={block.body} />}
+  </div>
+</section>

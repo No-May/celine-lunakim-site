@@ -1,0 +1,35 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { assetUrl } from "../../lib/paths";
+
+interface Props { block: Record<string, any> }
+const { block } = Astro.props;
+---
+<section id="realisations" class="section section-alt">
+  <div class="container">
+    <div class="section-head section-head-center">
+      {block.eyebrow && <span class="eyebrow" data-tina-field={tinaField(block, "eyebrow")}>{block.eyebrow}</span>}
+      <h2 class="section-title" data-tina-field={tinaField(block, "title")}>{block.title}</h2>
+      {block.lead && <p class="section-lead" data-tina-field={tinaField(block, "lead")}>{block.lead}</p>}
+    </div>
+    <div class="filter-bar" role="group" aria-label="Filtrer les réalisations par catégorie">
+      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
+      <button class="filter-btn" type="button" data-filter="vegetal" aria-pressed="false">Végétal &amp; DIY</button>
+      <button class="filter-btn" type="button" data-filter="floral" aria-pressed="false">EVJF &amp; Floral</button>
+      <button class="filter-btn" type="button" data-filter="deco" aria-pressed="false">Décoration</button>
+    </div>
+    <div class="portfolio-grid">
+      {(block.items || []).map((item) => (
+        <figure class="portfolio-item" data-category={item.category}>
+          <button class="portfolio-trigger" type="button" data-lightbox-trigger data-title={item.lightboxTitle} data-subtitle={item.lightboxSubtitle}>
+            <img class={item.imageCrop || "img-center"} src={assetUrl(item.image)} alt={item.imageAlt || ""} width="900" height="1300" loading="lazy" />
+            <span class="portfolio-caption">
+              <span class="portfolio-cat">{item.categoryLabel}</span>
+              <span class="portfolio-title">{item.title}</span>
+            </span>
+          </button>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
