@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { BLOG_FILTERS, type BlogPost } from "../../lib/content";
+import { getBlogPosts, getSite } from "../../lib/tina/data";
+import { assetUrl, blogHref, formatFrenchDate, isoDate, pageHref } from "../../lib/paths";
+
+const site = (await getSite()).data.site;
+const posts = await getBlogPosts();
+const counts = new Map<string, number>();
+for (const post of posts) {
+  counts.set(post.categorySlug, (counts.get(post.categorySlug) || 0) + 1);
+}
+---
+<BaseLayout
+  site={site}
+  title={site.blogIndexSeoTitle}
+  description={site.blogIndexSeoDescription}
+  canonical="/blog/"
+  ogImage="/assets/img/hero-atelier-floral.webp"
+  ogImageAlt="Blog DIY et ateliers créatifs de Céline Lunakim"
+  current="blog"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href={pageHref("accueil")}>Accueil</a>
+        <span aria-hidden="true">/</span>
+        <span>Blog</span>
+      </nav>
+      <span class="eyebrow">{site.blogIndexEyebrow}</span>
+      <h1 class="section-title">{site.blogIndexTitle}</h1>
+      <p class="section-lead">{site.blogIndexLead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar blog-filters" role="group" aria-label="Filtrer les articles par catégorie">
+        {BLOG_FILTERS.map((filter, index) => {
+          const count = filter.slug === "all" ? posts.length : counts.get(filter.slug) || 0;
+          return (
+            <button
+              class:list={["filter-btn", index === 0 && "is-active"]}
+              type="button"
+              data-blog-filter={filter.slug}
+              aria-pressed={index === 0 ? "true" : "false"}
+            >
+              {filter.label} ({count})
+            </button>
+          );
+        })}
+      </div>
+      <p class="blog-count" data-blog-count>Affichage de 1 à {Math.min(18, posts.length)} sur {posts.length} articles</p>
+
+      <div class="blog-grid" data-blog-grid>
+        {posts.map((post) => (
+          <article class="blog-card" data-blog-card data-cats={post.categorySlug}>
+            <a class="blog-media" href={blogHref(post.slug)}>
+              <img src={assetUrl(post.image)} alt={post.imageAlt} width="960" height="961" loading="lazy" />
+            </a>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span class="blog-badge">{post.category}</span>
+                <time datetime={isoDate(post.date)}>{formatFrenchDate(post.date)}</time>
+              </div>
+              <h2 class="blog-title">
+                <a href={blogHref(post.slug)}>{post.title}</a>
+              </h2>
+              <p class="blog-excerpt">{post.excerpt}</p>
+              <div class="blog-foot">
+                <a class="text-link" href={blogHref(post.slug)}>Lire l'article &rarr;</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <nav class="pagination" aria-label="Pagination du blog" data-blog-pagination>
+        <button class="btn btn-outline pagination-btn" type="button" data-page-prev disabled>&larr; Précédent</button>
+        <span class="pagination-info" data-page-info>Page 1 sur {Math.max(1, Math.ceil(posts.length / 18))}</span>
+        <button class="btn btn-outline pagination-btn" type="button" data-page-next>Suivant &rarr;</button>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

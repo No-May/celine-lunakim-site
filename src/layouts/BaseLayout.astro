@@ -1,0 +1,72 @@
+---
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { islands } from "../lib/tina/islands";
+import { assetUrl, withBase } from "../lib/paths";
+
+interface Props {
+  site: Record<string, any>;
+  title: string;
+  description: string;
+  canonical: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: string;
+  current?: string;
+  robots?: string;
+}
+
+const {
+  site,
+  title,
+  description,
+  canonical,
+  ogImage = "/assets/img/hero-atelier-floral.webp",
+  ogImageAlt = "",
+  ogType = "website",
+  current = "",
+  robots,
+} = Astro.props;
+
+const siteUrl = (site.site_url || "https://www.celine-lunakim.com").replace(/\/$/, "");
+const canonicalUrl = canonical.startsWith("http") ? canonical : `${siteUrl}${canonical}`;
+const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`;
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {robots && <meta name="robots" content={robots} />}
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content={site.site_name || "Céline Lunakim"} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
+  {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href={assetUrl("/assets/img/favicon.png")} />
+  <link rel="stylesheet" href={assetUrl("/assets/css/fonts.css")} />
+  <link rel="stylesheet" href={assetUrl("/assets/css/style.css")} />
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <TinaIsland name="header" wrapper={islands.header.wrapper}>
+    <Header site={site} current={current} />
+  </TinaIsland>
+  <main id="contenu">
+    <slot />
+  </main>
+  <TinaIsland name="footer" wrapper={islands.footer.wrapper}>
+    <Footer site={site} />
+  </TinaIsland>
+  <slot name="after" />
+  <script src={withBase("/assets/js/main.js")} defer></script>
+</body>
+</html>

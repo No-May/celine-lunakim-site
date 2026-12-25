@@ -1,0 +1,11 @@
+---
+import { assetUrl } from "../lib/paths";
+
+interface Props {
+  url?: string;
+  alt?: string;
+}
+
+const { url = "", alt = "" } = Astro.props;
+---
+<img src={assetUrl(url)} alt={alt} loading="lazy" />

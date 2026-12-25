@@ -1,0 +1,13 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const chunks = text.split(/(<strong>.*?<\/strong>)/g).filter(Boolean).map((part) => {
+  const match = part.match(/^<strong>(.*)<\/strong>$/);
+  return match ? { strong: true, text: match[1] } : { strong: false, text: part };
+});
+---
+<p>
+  {chunks.map((chunk) => (chunk.strong ? <strong>{chunk.text}</strong> : chunk.text))}
+</p>

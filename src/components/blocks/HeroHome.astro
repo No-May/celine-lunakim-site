@@ -1,0 +1,38 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { assetUrl, withBase } from "../../lib/paths";
+
+interface Props { block: Record<string, any> }
+const { block } = Astro.props;
+---
+<section id="accueil" class="hero hero-light" data-parallax-wrap>
+  <div class="hero-media">
+    <img
+      class="hero-img hero-img-light"
+      data-parallax-hero
+      src={assetUrl(block.image)}
+      alt={block.imageAlt || ""}
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      data-tina-field={tinaField(block, "image")}
+    />
+    <div class="hero-overlay hero-overlay-light"></div>
+  </div>
+  <div class="container hero-content hero-content-light">
+    <span class="eyebrow hero-eyebrow-light" data-tina-field={tinaField(block, "eyebrow")}>{block.eyebrow}</span>
+    <h1 class="hero-title hero-title-light">
+      <span data-tina-field={tinaField(block, "titleBefore")}>{block.titleBefore}</span>
+      {" "}
+      <em data-tina-field={tinaField(block, "titleEm")}>{block.titleEm}</em>
+      {" "}
+      <span data-tina-field={tinaField(block, "titleAfter")}>{block.titleAfter}</span>
+    </h1>
+    <p class="hero-pillars" data-tina-field={tinaField(block, "pillars")}>{block.pillars}</p>
+    <p class="hero-text hero-text-light" data-tina-field={tinaField(block, "text")}>{block.text}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={withBase(block.primaryCtaHref || "contact.html")}>{block.primaryCtaLabel}</a>
+      <a class="btn btn-outline" href={withBase(block.secondaryCtaHref || "ateliers-creatifs.html")}>{block.secondaryCtaLabel}</a>
+    </div>
+  </div>
+</section>

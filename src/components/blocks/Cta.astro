@@ -1,0 +1,61 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { devisMailto, withBase } from "../../lib/paths";
+import SafeChecklistItem from "../SafeChecklistItem.astro";
+import SocialIcons from "../SocialIcons.astro";
+
+interface Props {
+  block: Record<string, any>;
+  site: Record<string, any>;
+}
+const { block, site } = Astro.props;
+const mailto = devisMailto(site.email, site.devis_mailto_subject, site.devis_mailto_body);
+const primaryHref = block.primaryCtaMailto !== false ? mailto : withBase(block.primaryCtaHref || "");
+const secondaryHref = block.secondaryCtaHref
+  ? (block.secondaryCtaExternal ? block.secondaryCtaHref : withBase(block.secondaryCtaHref))
+  : "";
+---
+<section class="section section-alt">
+  <div class="container">
+    <div class="contact-card">
+      <div>
+        {block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+        <h2 class="section-title" data-tina-field={tinaField(block, "title")}>{block.title}</h2>
+        {block.lead && <p class="contact-lead">{block.lead}</p>}
+        <div class="contact-actions">
+          {block.primaryCtaLabel && <a class="btn btn-primary" href={primaryHref}>{block.primaryCtaLabel}</a>}
+          {block.secondaryCtaLabel && secondaryHref && (
+            <a
+              class="btn btn-outline-light"
+              href={secondaryHref}
+              target={block.secondaryCtaExternal ? "_blank" : undefined}
+              rel={block.secondaryCtaExternal ? "noopener noreferrer" : undefined}
+            >
+              {block.secondaryCtaLabel}
+            </a>
+          )}
+        </div>
+        {(block.emailNote || block.zoneNote) && (
+          <p class="contact-email-note">
+            {block.emailNote && <>{block.emailNote} <strong>{site.email}</strong></>}
+            {block.emailNote && block.zoneNote && <br />}
+            {block.zoneNote && <>Zone d'intervention : <strong>Lyon, Auvergne-Rhône-Alpes &amp; toute la France</strong> (sur demande).</>}
+          </p>
+        )}
+      </div>
+      <div class="contact-checklist">
+        {block.checklistTitle && <h3>{block.checklistTitle}</h3>}
+        {block.checklistItems?.length > 0 && (
+          <ul>
+            {block.checklistItems.map((item) => <SafeChecklistItem text={item} />)}
+          </ul>
+        )}
+        {block.showSocials && (
+          <div class="social-row" aria-label="Réseaux sociaux officiels">
+            <SocialIcons site={site} large />
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

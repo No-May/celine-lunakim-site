@@ -1,0 +1,143 @@
+{
+  "seo": {
+    "title": "Ateliers créatifs DIY : végétal, floral & customisation — Céline Lunakim",
+    "description": "Découvrez tous les ateliers créatifs DIY proposés par Céline Lunakim à Lyon et partout en France : atelier végétal, floral, customisation, broderie, aquarelle et sur-mesure.",
+    "ogImage": "/assets/img/atelier-tambour.webp",
+    "ogImageAlt": "Tambours fleuris en fleurs séchées réalisés en atelier créatif DIY par Céline Lunakim"
+  },
+  "blocks": [
+    {
+      "_template": "pageHeader",
+      "breadcrumb": "Ateliers créatifs",
+      "eyebrow": "Prestations DIY",
+      "title": "Ateliers créatifs DIY",
+      "lead": "Partager un moment dans la convivialité et la création avec nos différentes activités végétales, florales, customisation et sur-mesure sur Lyon et toute la France."
+    },
+    {
+      "_template": "cardGrid",
+      "layout": "workshops",
+      "cards": [
+        {
+          "tag": "Nature & écologie",
+          "title": "Atelier végétal",
+          "description": "",
+          "image": "/assets/img/portfolio-terrarium.webp",
+          "imageAlt": "Atelier végétal création de terrarium et kokedama à Lyon",
+          "imageCrop": "img-center",
+          "items": [
+            "Kokedama suspendu",
+            "Terrarium / Mini-terrarium",
+            "Couronne de Noël",
+            "Décoration Hygge"
+          ],
+          "chips": [
+            "Plantes selon les saisons",
+            "Atelier green / responsable"
+          ],
+          "links": []
+        },
+        {
+          "tag": "Fleurs fraîches ou séchées",
+          "title": "Atelier floral",
+          "description": "",
+          "image": "/assets/img/atelier-tambour.webp",
+          "imageAlt": "Tambours brodés en fleurs séchées lors d'un atelier floral DIY",
+          "imageCrop": "img-center",
+          "items": [
+            "Couronne de tête & couronne décorative",
+            "Accessoires : bracelet, broche, peigne fleuri",
+            "Objet déco & tambour fleuri",
+            "Marque-page et bougie en fleurs pressées"
+          ],
+          "chips": [
+            "Adaptable aux couleurs de l'événement"
+          ],
+          "links": []
+        },
+        {
+          "tag": "Pour tous les niveaux",
+          "title": "Atelier customisation",
+          "description": "",
+          "image": "/assets/img/atelier-bougie.webp",
+          "imageAlt": "Bougies décorées de fleurs pressées réalisées en atelier customisation",
+          "imageCrop": "img-center",
+          "items": [
+            "Bijou en perles heishi & bijou de téléphone",
+            "Attrape-rêves & couronne sur thème au choix",
+            "Peinture sur verre, bougie à décorer & miroir customisé",
+            "Nichoir à peindre, nuage ou fleur en pompons"
+          ],
+          "chips": [
+            "Enfants, ados & adultes"
+          ],
+          "links": []
+        },
+        {
+          "tag": "Arts graphiques & textile",
+          "title": "Ateliers divers & sur-mesure",
+          "description": "",
+          "image": "/assets/img/portfolio-aquarelle.webp",
+          "imageAlt": "Initiation aquarelle botanique, lettering et broderie à Lyon",
+          "imageCrop": "img-center",
+          "items": [
+            "Broderie (casquette, pull, tambour)",
+            "Affiche aquarelle / lettering",
+            "Origami & carte 3D (thème au choix)",
+            "Customisation tote-bag & fresque murale"
+          ],
+          "chips": [
+            "Création 100 % sur-mesure"
+          ],
+          "links": []
+        }
+      ],
+      "eyebrow": "",
+      "title": "",
+      "lead": "",
+      "centered": false,
+      "altBackground": false
+    },
+    {
+      "_template": "process",
+      "ariaLabel": "Comment réserver un atelier",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Votre demande",
+          "text": "Indiquez le type d'atelier souhaité (particulier ou professionnel), le lieu, la date et le nombre de participants (avec la tranche d'âge)."
+        },
+        {
+          "num": "02",
+          "title": "Proposition & visuels",
+          "text": "Je vous réponds rapidement pour affiner votre projet et vous envoyer un devis accompagné de visuels de créations."
+        },
+        {
+          "num": "03",
+          "title": "Jour J clé en main",
+          "text": "J'adapte chaque atelier à votre thème, à la durée et au niveau de chacun. Tout le matériel créatif est fourni."
+        }
+      ]
+    },
+    {
+      "_template": "cta",
+      "eyebrow": "Atelier sur-mesure",
+      "title": "Envie de réserver un atelier DIY ?",
+      "lead": "Professionnels (CE, soirée privatisée, inauguration, team building, arbre de Noël, séminaire) ou particuliers (anniversaire, EVJF, mariage, baby shower) : imaginons ensemble l'activité idéale.",
+      "primaryCtaLabel": "Demander un devis par e-mail",
+      "primaryCtaMailto": true,
+      "primaryCtaHref": "",
+      "secondaryCtaLabel": "Page Contact",
+      "secondaryCtaHref": "contact.html",
+      "secondaryCtaExternal": false,
+      "checklistTitle": "Décoration événementielle aussi disponible",
+      "checklistItems": [
+        "Vitrines illustrées, installations boutique & pop-up stores",
+        "Univers de Noël et scénographies saisonnières",
+        "Mariages & baptêmes : arche fleurie, bouquet et centres de table en fleurs séchées"
+      ],
+      "showSocials": false,
+      "emailNote": "",
+      "zoneNote": ""
+    }
+  ]
+}

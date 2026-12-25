@@ -1,0 +1,58 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { assetUrl, pageHref } from "../lib/paths";
+import SocialIcons from "./SocialIcons.astro";
+
+interface Props {
+  site: Record<string, any>;
+  current?: string;
+}
+
+const { site, current = "" } = Astro.props;
+const links = [
+  { id: "accueil", href: pageHref("accueil"), label: site.navAccueil || "Accueil" },
+  { id: "ateliers-creatifs", href: pageHref("ateliers-creatifs"), label: site.navAteliers || "Ateliers créatifs" },
+  { id: "evjf-baby-shower", href: pageHref("evjf-baby-shower"), label: site.navEvjf || "Evjf & baby shower" },
+  { id: "entreprises", href: pageHref("entreprises"), label: site.navEntreprises || "Entreprises" },
+  { id: "collectivites", href: pageHref("collectivites"), label: site.navCollectivites || "Collectivités" },
+  { id: "blog", href: pageHref("blog"), label: site.navBlog || "Blog", blog: true },
+  { id: "contact", href: pageHref("contact"), label: site.navContact || "Contact", cta: true },
+];
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href={pageHref("accueil")} aria-label={`${site.site_name || "Céline Lunakim"} — Accueil`}>
+      <img
+        class="brand-logo"
+        src={assetUrl(site.logo || "/assets/img/logo.png")}
+        alt={site.logoAlt || "Logo Céline Lunakim"}
+        width="628"
+        height="390"
+        data-tina-field={tinaField(site, "logo")}
+      />
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span data-nav-toggle-label>Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Navigation principale" data-site-nav>
+      {links.map((link) => (
+        <a
+          class:list={["nav-link", link.cta && "nav-link-cta", current === link.id && "is-active"]}
+          href={link.href}
+          aria-current={current === link.id ? "page" : undefined}
+          data-nav-blog={link.blog ? true : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="nav-social">
+        <SocialIcons site={site} />
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Contact & Devis — Céline Lunakim | Ateliers créatifs Lyon & France",
+    "description": "Contactez Céline Lunakim par e-mail (contact@celine-lunakim.com) ou sur Instagram pour réserver un atelier créatif DIY, un EVJF, une animation entreprise ou collectivité.",
+    "ogImage": "/assets/img/about-celine.webp",
+    "ogImageAlt": "Céline Lunakim — Contact pour ateliers créatifs et animations événementielles à Lyon"
+  },
+  "blocks": [
+    {
+      "_template": "pageHeader",
+      "breadcrumb": "Contact",
+      "eyebrow": "Échangeons sur votre projet",
+      "title": "Contact & demande de devis",
+      "lead": "N'hésitez pas à me poser vos questions sur les différents ateliers, une demande sur-mesure ou une collaboration. Je vous répondrai au plus vite !"
+    },
+    {
+      "_template": "cta",
+      "eyebrow": "Contact direct & sécurisé",
+      "title": "Écrivez-moi directement par e-mail",
+      "lead": "Pour garantir des échanges rapides et sans collecte de données inutile, la prise de contact s'effectue directement par e-mail ou via Instagram.",
+      "primaryCtaLabel": "Envoyer un e-mail",
+      "primaryCtaMailto": true,
+      "primaryCtaHref": "",
+      "secondaryCtaLabel": "Écrire sur Instagram",
+      "secondaryCtaHref": "https://www.instagram.com/celinelunakim/",
+      "secondaryCtaExternal": true,
+      "checklistTitle": "Pour recevoir un devis rapidement, précisez :",
+      "checklistItems": [
+        "Le type d'événement (entreprise, collectivité, EVJF, baby shower, mariage…)",
+        "Le type d'atelier DIY ou de décoration souhaité",
+        "Le lieu et la date envisagée",
+        "Le nombre de participants (et la tranche d'âge)",
+        "Votre thème ou vos couleurs si déjà définis"
+      ],
+      "showSocials": true,
+      "emailNote": "Adresse directe :",
+      "zoneNote": "Zone d'intervention : Lyon, Auvergne-Rhône-Alpes & toute la France (sur demande)."
+    },
+    {
+      "_template": "about",
+      "eyebrow": "À propos",
+      "title": "Prestataire événementielle depuis 2017",
+      "image": "/assets/img/about-celine.webp",
+      "imageAlt": "Création florale lors d'un atelier de Céline Lunakim à Lyon",
+      "imageCrop": "img-center",
+      "paragraphs": [
+        "C'est avec passion et création que je réalise vos ateliers et animations sur-mesure. Basée sur Lyon, je me déplace sur toute la France, sur demande, selon le type d'événement.",
+        "Au fil des années, j'ai eu le plaisir de travailler pour de grandes enseignes, des entreprises, des agences événementielles, des collectivités et des magazines : <strong>Galeries Lafayette, Axa Assistance, Grand Hôtel-Dieu, Printemps, Nouvelles Galeries d'Annecy</strong>…"
+      ],
+      "stats": [],
+      "ctaLabel": "",
+      "ctaHref": "",
+      "ctaMailto": false,
+      "altBackground": true
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { assetUrl, withBase } from "../../lib/paths";
+
+interface Props {
+  block: Record<string, any>;
+  process?: Record<string, any> | null;
+}
+const { block, process = null } = Astro.props;
+const layout = block.layout === "workshops" ? "workshops" : "services";
+const cards = block.cards || [];
+---
+<section class:list={["section", block.altBackground && "section-alt"]}>
+  <div class="container">
+    {(block.eyebrow || block.title || block.lead) && (
+      <div class:list={["section-head", block.centered && "section-head-center"]}>
+        {block.eyebrow && <span class="eyebrow" data-tina-field={tinaField(block, "eyebrow")}>{block.eyebrow}</span>}
+        {block.title && <h2 class="section-title" data-tina-field={tinaField(block, "title")}>{block.title}</h2>}
+        {block.lead && <p class="section-lead" data-tina-field={tinaField(block, "lead")}>{block.lead}</p>}
+      </div>
+    )}
+
+    {layout === "workshops" ? (
+      <div class="workshop-grid">
+        {cards.map((card) => (
+          <article class="workshop-card">
+            <div class="workshop-media">
+              <img class={card.imageCrop || "img-center"} src={assetUrl(card.image)} alt={card.imageAlt || ""} width="900" height="1300" loading="lazy" />
+            </div>
+            <div class="workshop-body">
+              {card.tag && <span class="service-tag">{card.tag}</span>}
+              <h2 class="service-title">{card.title}</h2>
+              {card.items?.length > 0 && (
+                <ul class="service-list">
+                  {card.items.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+              {card.chips?.length > 0 && (
+                <div class="workshop-tags">
+                  {card.chips.map((chip) => <span class="tag-chip">{chip}</span>)}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="services-grid">
+        {cards.map((card) => (
+          <article class="service-card">
+            <div class="service-media">
+              <img class={card.imageCrop || "img-center"} src={assetUrl(card.image)} alt={card.imageAlt || ""} width="900" height="900" loading="lazy" />
+            </div>
+            <div class="service-body">
+              {card.tag && <span class="service-tag">{card.tag}</span>}
+              {block.title ? <h3 class="service-title">{card.title}</h3> : <h2 class="service-title">{card.title}</h2>}
+              {card.description && <p class="service-desc">{card.description}</p>}
+              {card.items?.length > 0 && (
+                <ul class="service-list">
+                  {card.items.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+              {card.links?.length > 0 && (
+                <div class="service-foot">
+                  {card.links.map((link) => (
+                    <a class="text-link" href={withBase(link.href)}>{link.label} &rarr;</a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+
+    {process && (
+      <div class="process-grid" aria-label={process.ariaLabel || "Étapes"}>
+        {(process.steps || []).map((step) => (
+          <div class="process-step">
+            <div class="process-num">{step.num}</div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {block.footerCtaLabel && (
+      <div class="section-cta">
+        <a class="btn btn-outline" href={withBase(block.footerCtaHref || "blog/index.html")}>{block.footerCtaLabel}</a>
+      </div>
+    )}
+  </div>
+</section>

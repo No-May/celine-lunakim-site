@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSite } from "../lib/tina/data";
+import { pageHref } from "../lib/paths";
+
+const site = (await getSite()).data.site;
+---
+<BaseLayout
+  site={site}
+  title="Page introuvable — Céline Lunakim"
+  description="Page introuvable sur le site de Céline Lunakim, ateliers créatifs DIY à Lyon."
+  canonical="/"
+  ogImage="/assets/img/hero-editorial.webp"
+  ogImageAlt="Céline Lunakim — Ateliers créatifs DIY à Lyon"
+  robots="noindex"
+>
+  <div class="error-page">
+    <div class="container">
+      <p class="error-code">404</p>
+      <h1 class="section-title">Cette page n'existe pas ou a été déplacée</h1>
+      <p class="section-lead">Retrouvez toutes les prestations d'ateliers créatifs DIY, offres entreprises, collectivités et articles du blog depuis la page d'accueil.</p>
+      <div class="section-cta">
+        <a class="btn btn-primary" href={pageHref("accueil")}>Retour à l'accueil</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

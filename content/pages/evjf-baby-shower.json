@@ -1,0 +1,98 @@
+{
+  "seo": {
+    "title": "Evjf & baby shower — Activités créatives à Lyon | Céline Lunakim",
+    "description": "Réservez une activité créative pour votre EVJF ou baby shower à Lyon : couronne de fleurs séchées, bracelet floral, initiation aquarelle ou atelier DIY sur-mesure.",
+    "ogImage": "/assets/img/evjf-sourires.webp",
+    "ogImageAlt": "Future mariée et ses amies lors d'un atelier floral EVJF à Lyon par Céline Lunakim"
+  },
+  "blocks": [
+    {
+      "_template": "pageHeader",
+      "breadcrumb": "Evjf & baby shower",
+      "eyebrow": "Moments entre proches",
+      "title": "Evjf & baby shower",
+      "lead": "Découvrez les différentes activités proposées : au programme de la création, du bonheur et de jolis souvenirs faits main à garder précieusement !"
+    },
+    {
+      "_template": "cardGrid",
+      "layout": "services",
+      "cards": [
+        {
+          "tag": "Fleurs fraîches ou séchées",
+          "title": "Atelier floral",
+          "description": "Un grand classique poétique, parfaitement accordé aux couleurs du mariage ou de la baby shower.",
+          "image": "/assets/img/portfolio-couronne.webp",
+          "imageAlt": "Couronne de fleurs séchées orange et crème portée lors d'un atelier floral EVJF à Lyon",
+          "imageCrop": "img-crown",
+          "items": [
+            "Couronne de tête",
+            "Couronne décorative",
+            "Bracelet ou broche fleurie",
+            "Possibilité de mixer les créations dans le groupe"
+          ],
+          "chips": [],
+          "links": []
+        },
+        {
+          "tag": "Adapté aux débutants",
+          "title": "Atelier aquarelle",
+          "description": "Une bulle de douceur pour réaliser une jolie affiche format A5, même sans jamais avoir peint.",
+          "image": "/assets/img/portfolio-aquarelle.webp",
+          "imageAlt": "Affiche botanique à l'aquarelle réalisée lors d'un atelier débutant",
+          "imageCrop": "img-center",
+          "items": [
+            "Affiche florale ou botanique",
+            "Affiche forêt",
+            "Affiche petits animaux (idéale pour déco chambre bébé)",
+            "Possibilité de créer un motif spécifique"
+          ],
+          "chips": [],
+          "links": []
+        },
+        {
+          "tag": "Sur demande",
+          "title": "Atelier sur-mesure",
+          "description": "Envie d'une activité originale qui ressemble à la future mariée ou à la future maman ?",
+          "image": "/assets/img/evjf-sourires.webp",
+          "imageAlt": "Groupe d'amies souriantes lors d'un atelier créatif EVJF à Lyon",
+          "imageCrop": "img-portrait",
+          "items": [
+            "Broderie sur tambour ou textile",
+            "Terrarium ou Kokedama végétal",
+            "Origami, bougies en fleurs pressées…",
+            "Thème et palette personnalisés sur demande"
+          ],
+          "chips": [],
+          "links": []
+        }
+      ],
+      "eyebrow": "",
+      "title": "",
+      "lead": "",
+      "centered": false,
+      "altBackground": false
+    },
+    {
+      "_template": "cta",
+      "eyebrow": "Réserver votre activité",
+      "title": "Prêtes à organiser un moment inoubliable ?",
+      "lead": "Envoyez-moi votre demande par e-mail : je vous réponds rapidement avec des idées adaptées à votre groupe, un devis clair et des visuels de créations.",
+      "primaryCtaLabel": "Demander un devis EVJF / Baby shower",
+      "primaryCtaMailto": true,
+      "primaryCtaHref": "",
+      "secondaryCtaLabel": "Infos pratiques",
+      "secondaryCtaHref": "contact.html",
+      "secondaryCtaExternal": false,
+      "checklistTitle": "Informations à préciser",
+      "checklistItems": [
+        "Le type d'atelier DIY souhaité (floral, aquarelle, sur-mesure)",
+        "Le lieu et la date de l'événement",
+        "Le nombre de participantes (et la tranche d'âge)",
+        "Les couleurs ou le thème souhaités"
+      ],
+      "showSocials": false,
+      "emailNote": "",
+      "zoneNote": ""
+    }
+  ]
+}

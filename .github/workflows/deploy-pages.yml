@@ -1,0 +1,63 @@
+# Déploiement GitHub Pages — DÉSACTIVÉ par défaut.
+# Cloudflare Pages reste le déploiement principal (domaine www.celine-lunakim.com).
+#
+# Pour activer ce workflow :
+# 1. Dans GitHub : Settings → Pages → Source = GitHub Actions
+# 2. Dans Settings → Secrets and variables → Actions → Variables :
+#    ENABLE_GITHUB_PAGES = true
+# 3. Relancer le workflow manuellement (onglet Actions) ou pousser sur main.
+#
+# Le site est alors servi sous https://<compte>.github.io/celine-lunakim-site/
+
+name: Deploy GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ vars.ENABLE_GITHUB_PAGES == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build static site for subdirectory
+        env:
+          ASTRO_BASE: /celine-lunakim-site/
+          SITE_URL: https://www.celine-lunakim.com
+          DEPLOY_ADAPTER: node
+        run: npm run build
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p dist-pages
+          cp -a dist-site/. dist-pages/
+          touch dist-pages/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-pages
+
+  deploy:
+    if: ${{ vars.ENABLE_GITHUB_PAGES == 'true' }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

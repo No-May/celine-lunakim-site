@@ -1,0 +1,21 @@
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'sha256-1NE3WdK7L/TBcQN7RCUDIzi7S8mHuJEjqh4uRwyB7oo='; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+# L'admin TinaCMS est une application JavaScript séparée : elle a besoin
+# d'exécuter ses propres scripts, de parler à TinaCloud et d'afficher le site
+# dans un cadre de prévisualisation. Les pages publiques restent plus strictes.
+/admin/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://assets.tina.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; font-src 'self' data:; connect-src 'self' https://*.tina.io https://*.tinajs.io https://identity.tinajs.io https://assets.tina.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

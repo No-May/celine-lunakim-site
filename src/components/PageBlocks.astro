@@ -1,0 +1,55 @@
+---
+import HeroHome from "./blocks/HeroHome.astro";
+import PageHeader from "./blocks/PageHeader.astro";
+import Clients from "./blocks/Clients.astro";
+import CardGrid from "./blocks/CardGrid.astro";
+import Process from "./blocks/Process.astro";
+import Portfolio from "./blocks/Portfolio.astro";
+import About from "./blocks/About.astro";
+import BlogPreview from "./blocks/BlogPreview.astro";
+import Cta from "./blocks/Cta.astro";
+import RichText from "./blocks/RichText.astro";
+import type { BlogPost } from "../lib/content";
+
+interface Props {
+  page: Record<string, any>;
+  site: Record<string, any>;
+  posts?: BlogPost[];
+}
+
+const { page, site, posts = [] } = Astro.props;
+const blocks = page?.blocks || [];
+
+function templateName(block: Record<string, any>) {
+  if (block?._template) return block._template;
+  const raw = String(block?.__typename || "").replace(/^PageBlocks/, "");
+  return raw ? raw.charAt(0).toLowerCase() + raw.slice(1) : "";
+}
+
+const rendered: Array<{ type: string; block: Record<string, any>; process?: Record<string, any> | null }> = [];
+for (let i = 0; i < blocks.length; i += 1) {
+  const block = blocks[i];
+  if (!block) continue;
+  const type = templateName(block);
+  const next = blocks[i + 1];
+  if (type === "cardGrid" && next && templateName(next) === "process") {
+    rendered.push({ type, block, process: next });
+    i += 1;
+    continue;
+  }
+  rendered.push({ type, block });
+}
+---
+{rendered.map(({ type, block, process }) => {
+  if (type === "heroHome") return <HeroHome block={block} />;
+  if (type === "pageHeader") return <PageHeader block={block} />;
+  if (type === "clients") return <Clients site={site} />;
+  if (type === "cardGrid") return <CardGrid block={block} process={process} />;
+  if (type === "process") return <Process block={block} />;
+  if (type === "portfolio") return <Portfolio block={block} />;
+  if (type === "about") return <About block={block} site={site} />;
+  if (type === "blogPreview") return <BlogPreview block={block} posts={posts} />;
+  if (type === "cta") return <Cta block={block} site={site} />;
+  if (type === "richText") return <RichText block={block} />;
+  return null;
+})}

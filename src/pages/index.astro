@@ -1,0 +1,29 @@
+---
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBlocks from "../components/PageBlocks.astro";
+import Lightbox from "../components/Lightbox.astro";
+import { islands } from "../lib/tina/islands";
+import { getBlogPosts, getPage, getSite } from "../lib/tina/data";
+
+const siteResult = await getSite();
+const pageResult = await getPage("accueil");
+const posts = await getBlogPosts();
+const site = siteResult.data.site;
+const page = pageResult.data.page;
+const seo = page.seo || {};
+---
+<BaseLayout
+  site={site}
+  title={seo.title}
+  description={seo.description}
+  canonical="/"
+  ogImage={seo.ogImage}
+  ogImageAlt={seo.ogImageAlt}
+  current="accueil"
+>
+  <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug: "accueil" }} primary>
+    <PageBlocks page={page} site={site} posts={posts} />
+  </TinaIsland>
+  <Lightbox slot="after" />
+</BaseLayout>

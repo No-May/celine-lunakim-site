@@ -1,0 +1,251 @@
+{
+  "seo": {
+    "title": "Céline Lunakim | Ateliers créatifs DIY & Animations événementielles",
+    "description": "Activités créatives sur-mesure pour vos événements sur Lyon et toute la France : ateliers DIY, EVJF, baby shower, entreprises, collectivités et décoration événementielle.",
+    "ogImage": "/assets/img/hero-atelier-floral.webp",
+    "ogImageAlt": "Bannière Céline Lunakim — Ateliers créatifs et animations évènementielles"
+  },
+  "blocks": [
+    {
+      "_template": "heroHome",
+      "eyebrow": "Lyon & toute la France · Depuis 2017",
+      "titleBefore": "Ateliers créatifs &",
+      "titleEm": "Animations",
+      "titleAfter": "évènementielles",
+      "pillars": "PARTICULIERS · ENTREPRISES · COLLECTIVITÉS · RETAIL",
+      "text": "Des parenthèses poétiques, végétales et sur-mesure pour vos événements professionnels, EVJF, baby showers, collectivités et animations commerciales.",
+      "image": "/assets/img/hero-atelier-floral.webp",
+      "imageAlt": "Table d'atelier floral lumineuse avec couronne de fleurs séchées, pampas, roses séchées et eucalyptus dans des tons crème et doré",
+      "primaryCtaLabel": "Demander un devis",
+      "primaryCtaHref": "contact.html",
+      "secondaryCtaLabel": "Découvrir les ateliers",
+      "secondaryCtaHref": "ateliers-creatifs.html"
+    },
+    {
+      "_template": "clients"
+    },
+    {
+      "_template": "cardGrid",
+      "layout": "services",
+      "cards": [
+        {
+          "tag": "Catalogue DIY",
+          "title": "Ateliers créatifs",
+          "description": "Ateliers végétaux, floraux, customisation et créations sur-mesure adaptés à tous les niveaux.",
+          "image": "/assets/img/service-ateliers.webp",
+          "imageAlt": "Atelier créatif DIY en groupe autour d'une grande table végétale",
+          "imageCrop": "img-center",
+          "items": [
+            "Kokedama suspendu, terrarium & couronne de Noël",
+            "Couronnes, tambours fleuris, bougies en fleurs pressées",
+            "Broderie, aquarelle, origami & customisation"
+          ],
+          "chips": [],
+          "links": [
+            {
+              "label": "Explorer les ateliers",
+              "href": "ateliers-creatifs.html"
+            }
+          ]
+        },
+        {
+          "tag": "Particuliers",
+          "title": "Evjf & baby shower",
+          "description": "De la création, du bonheur et de jolis souvenirs faits main pour célébrer une future mariée ou une naissance.",
+          "image": "/assets/img/evjf-sourires.webp",
+          "imageAlt": "Participantes souriantes portant leurs couronnes de fleurs lors d'un EVJF à Lyon",
+          "imageCrop": "img-portrait",
+          "items": [
+            "Couronne de tête, bracelet ou broche en fleurs séchées",
+            "Initiation aquarelle florale, botanique ou animaux (A5)",
+            "Ateliers sur-mesure aux couleurs de votre événement"
+          ],
+          "chips": [],
+          "links": [
+            {
+              "label": "Voir l'offre EVJF & Baby shower",
+              "href": "evjf-baby-shower.html"
+            }
+          ]
+        },
+        {
+          "tag": "Pros & territoires",
+          "title": "Entreprises & collectivités",
+          "description": "Animations clé en main pour vos team buildings, séminaires, points de vente, mairies et médiathèques.",
+          "image": "/assets/img/service-deco.webp",
+          "imageAlt": "Animation événementielle pour entreprises, centres commerciaux et collectivités",
+          "imageCrop": "img-center",
+          "items": [
+            "Team building, animations retail & arbres de Noël",
+            "Festivals éco-responsables & ateliers intergénérationnels",
+            "De 8 à 670 participants, matériel 100 % fourni"
+          ],
+          "chips": [],
+          "links": [
+            {
+              "label": "Espace Entreprises",
+              "href": "entreprises.html"
+            },
+            {
+              "label": "Espace Collectivités",
+              "href": "collectivites.html"
+            }
+          ]
+        }
+      ],
+      "eyebrow": "Prestations sur-mesure",
+      "title": "Partager un moment de convivialité et de création",
+      "lead": "Chaque atelier est pensé selon votre thème, la saison, la durée et le nombre de participants — de 8 à 670 personnes sur Lyon et toute la France.",
+      "centered": true,
+      "altBackground": false
+    },
+    {
+      "_template": "portfolio",
+      "eyebrow": "Portfolio",
+      "title": "Quelques réalisations & univers",
+      "lead": "Un aperçu des ateliers végétaux, créations florales, cours d'aquarelle et scénographies imaginés pour des marques, collectivités et particuliers.",
+      "items": [
+        {
+          "category": "vegetal",
+          "categoryLabel": "Végétal & DIY",
+          "title": "Kokedama suspendu",
+          "lightboxTitle": "Atelier Kokedama suspendu",
+          "lightboxSubtitle": "Atelier végétal green & responsable — Lyon",
+          "image": "/assets/img/portfolio-kokedama.webp",
+          "imageAlt": "Création de kokedama suspendu lors d'un atelier végétal à Lyon",
+          "imageCrop": "img-center"
+        },
+        {
+          "category": "vegetal",
+          "categoryLabel": "Végétal & DIY",
+          "title": "Atelier Terrarium",
+          "lightboxTitle": "Mini-terrarium végétal",
+          "lightboxSubtitle": "Paysage miniature en bocal — Entreprises & collectivités",
+          "image": "/assets/img/portfolio-terrarium.webp",
+          "imageAlt": "Atelier création de terrarium végétal",
+          "imageCrop": "img-center"
+        },
+        {
+          "category": "floral",
+          "categoryLabel": "EVJF & Floral",
+          "title": "Couronne de tête",
+          "lightboxTitle": "Couronne de tête en fleurs séchées",
+          "lightboxSubtitle": "Atelier floral EVJF & Baby shower",
+          "image": "/assets/img/portfolio-couronne.webp",
+          "imageAlt": "Couronne de tête en fleurs séchées pour EVJF à Lyon",
+          "imageCrop": "img-portrait"
+        },
+        {
+          "category": "floral",
+          "categoryLabel": "EVJF & Floral",
+          "title": "Aquarelle botanique",
+          "lightboxTitle": "Initiation aquarelle botanique",
+          "lightboxSubtitle": "Atelier accessible aux débutants — Format A5",
+          "image": "/assets/img/portfolio-aquarelle.webp",
+          "imageAlt": "Atelier aquarelle botanique pour débutants à Lyon",
+          "imageCrop": "img-center"
+        },
+        {
+          "category": "deco",
+          "categoryLabel": "Décoration",
+          "title": "Illustration vitrine",
+          "lightboxTitle": "Illustration sur vitrine",
+          "lightboxSubtitle": "Décoration sur-mesure pour boutiques & pop-up stores",
+          "image": "/assets/img/portfolio-vitrine.webp",
+          "imageAlt": "Dessin et illustration sur vitrine de boutique à Lyon",
+          "imageCrop": "img-center"
+        },
+        {
+          "category": "deco",
+          "categoryLabel": "Décoration",
+          "title": "Installation boutique",
+          "lightboxTitle": "Installation papillons en papier",
+          "lightboxSubtitle": "Scénographie poétique pour espace commercial",
+          "image": "/assets/img/portfolio-installation.webp",
+          "imageAlt": "Installation décorative de papillons en papier en boutique",
+          "imageCrop": "img-center"
+        },
+        {
+          "category": "deco",
+          "categoryLabel": "Décoration",
+          "title": "Scénographie mariage",
+          "lightboxTitle": "Décoration mariage en fleurs séchées",
+          "lightboxSubtitle": "Bouquets, arches fleuries et centres de table",
+          "image": "/assets/img/portfolio-mariage.webp",
+          "imageAlt": "Composition florale et décoration de mariage en fleurs séchées",
+          "imageCrop": "img-center"
+        },
+        {
+          "category": "vegetal",
+          "categoryLabel": "Végétal & DIY",
+          "title": "Couronne de Noël",
+          "lightboxTitle": "Atelier couronne de Noël",
+          "lightboxSubtitle": "Animations hivernales pour entreprises & centres commerciaux",
+          "image": "/assets/img/portfolio-noel.webp",
+          "imageAlt": "Atelier couronne de Noël en végétaux naturels",
+          "imageCrop": "img-center"
+        }
+      ]
+    },
+    {
+      "_template": "blogPreview",
+      "eyebrow": "Le Journal & Blog",
+      "title": "Les derniers ateliers & événements",
+      "lead": "Retours en images sur les animations récentes, collaborations avec les collectivités et idées DIY autour du végétal et des saisons.",
+      "ctaLabel": "Voir tous les articles du blog",
+      "posts": [
+        {
+          "slug": "evenement-a-feyzin-marche-aux-plantes-atelier-creation-de-terrarium",
+          "excerpt": "Pour la 1ère édition du Marché aux plantes au Parc de l'Europe à Feyzin, un atelier DIY mini-terrarium ouvert dès 6 ans pour une parenthèse végétale apaisante.",
+          "image": "/assets/img/blog-feyzin-terrarium.webp",
+          "imageAlt": "Atelier création de mini-terrarium pour le Marché aux plantes de Feyzin",
+          "imageCrop": "img-center"
+        },
+        {
+          "slug": "retour-sur-latelier-diy-eco-responsable-pour-la-ville-de-saint-priest",
+          "excerpt": "Retour en images sur l'atelier d'art végétal animé lors du festival Récup & Fabrik : deux sessions complètes autour du zéro déchet et du faire soi-même.",
+          "image": "/assets/img/blog-saint-priest.webp",
+          "imageAlt": "Atelier d'art végétal zéro déchet au festival Récup & Fabrik à Saint-Priest",
+          "imageCrop": "img-portrait"
+        },
+        {
+          "slug": "animation-printaniere-sur-salaise-sur-sanne",
+          "excerpt": "Un atelier créatif autour de l'embossage sur métal doré au Centre Commercial Green 7 pour réaliser de délicats oiseaux suspendus aux couleurs du printemps.",
+          "image": "/assets/img/blog-salaise-oiseaux.webp",
+          "imageAlt": "Suspensions oiseaux en métal doré embossé lors de l'animation à Salaise-sur-Sanne",
+          "imageCrop": "img-center"
+        }
+      ]
+    },
+    {
+      "_template": "about",
+      "eyebrow": "À propos",
+      "title": "Céline Lunakim, créatrice d'instants poétiques depuis 2017",
+      "image": "/assets/img/about-celine.webp",
+      "imageAlt": "Préparation florale artisanale par Céline Lunakim lors d'un atelier à Lyon",
+      "imageCrop": "img-center",
+      "paragraphs": [
+        "C'est avec passion et création que j'imagine et anime vos ateliers DIY et décorations sur-mesure. Basée sur Lyon, je me déplace sur toute la France, sur demande, selon le type d'événement.",
+        "Prestataire de qualité depuis 2017, j'accompagne aussi bien les grandes enseignes, entreprises et agences événementielles que les collectivités et les particuliers, de 8 à 670 participants."
+      ],
+      "stats": [
+        {
+          "value": "2017",
+          "label": "Prestataire événementielle"
+        },
+        {
+          "value": "8 à 670",
+          "label": "Participants par événement"
+        },
+        {
+          "value": "100 %",
+          "label": "Sur-mesure & clé en main"
+        }
+      ],
+      "ctaLabel": "Discutons de votre projet",
+      "ctaHref": "contact.html",
+      "ctaMailto": false,
+      "altBackground": true
+    }
+  ]
+}
