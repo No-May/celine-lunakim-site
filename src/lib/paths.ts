@@ -8,8 +8,14 @@ export function withBase(path = ""): string {
   return `${base}${normalized}` || normalized;
 }
 
+const TINA_ASSET_PREFIX = /^https:\/\/assets\.tina\.io\/[^/]+\//i;
+
 export function assetUrl(path = ""): string {
   if (!path) return "";
+  // TinaCloud réécrit les médias locaux vers https://assets.tina.io/<clientId>/... au build cloud.
+  // On ramène ces URL vers notre propre domaine pour préserver la CSP stricte et le SEO images.
+  const local = path.replace(TINA_ASSET_PREFIX, "/");
+  if (local !== path) return withBase(local);
   if (ABSOLUTE.test(path)) return path;
   return withBase(path.startsWith("/") ? path : `/${path}`);
 }
