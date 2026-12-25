@@ -14,8 +14,11 @@ export function assetUrl(path = ""): string {
   if (!path) return "";
   // TinaCloud réécrit les médias locaux vers https://assets.tina.io/<clientId>/... au build cloud.
   // On ramène ces URL vers notre propre domaine pour préserver la CSP stricte et le SEO images.
-  const local = path.replace(TINA_ASSET_PREFIX, "/");
-  if (local !== path) return withBase(local);
+  if (TINA_ASSET_PREFIX.test(path)) {
+    const rel = path.replace(TINA_ASSET_PREFIX, "").replace(/^\/+/, "");
+    const normalized = rel.startsWith("assets/") ? `/${rel}` : `/assets/img/${rel}`;
+    return withBase(normalized);
+  }
   if (ABSOLUTE.test(path)) return path;
   return withBase(path.startsWith("/") ? path : `/${path}`);
 }
