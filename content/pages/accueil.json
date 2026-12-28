@@ -22,9 +22,6 @@
       "_template": "heroHome"
     },
     {
-      "_template": "clients"
-    },
-    {
       "eyebrow": "Prestations sur-mesure",
       "title": "Partager un moment de convivialité et de création",
       "lead": "Chaque atelier est pensé selon votre thème, la saison, la durée et le nombre de participants — de 8 à 670 personnes sur Lyon et toute la France.",
@@ -98,6 +95,9 @@
         }
       ],
       "_template": "cardGrid"
+    },
+    {
+      "_template": "clients"
     },
     {
       "eyebrow": "Portfolio",
