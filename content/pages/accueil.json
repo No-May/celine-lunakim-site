@@ -7,7 +7,6 @@
   },
   "blocks": [
     {
-      "_template": "heroHome",
       "eyebrow": "Lyon & toute la France · Depuis 2017",
       "titleBefore": "Ateliers créatifs &",
       "titleEm": "Animations",
@@ -19,14 +18,19 @@
       "primaryCtaLabel": "Demander un devis",
       "primaryCtaHref": "contact.html",
       "secondaryCtaLabel": "Découvrir les ateliers",
-      "secondaryCtaHref": "ateliers-creatifs.html"
+      "secondaryCtaHref": "ateliers-creatifs.html",
+      "_template": "heroHome"
     },
     {
       "_template": "clients"
     },
     {
-      "_template": "cardGrid",
+      "eyebrow": "Prestations sur-mesure",
+      "title": "Partager un moment de convivialité et de création",
+      "lead": "Chaque atelier est pensé selon votre thème, la saison, la durée et le nombre de participants — de 8 à 670 personnes sur Lyon et toute la France.",
       "layout": "services",
+      "centered": true,
+      "altBackground": false,
       "cards": [
         {
           "tag": "Catalogue DIY",
@@ -93,14 +97,9 @@
           ]
         }
       ],
-      "eyebrow": "Prestations sur-mesure",
-      "title": "Partager un moment de convivialité et de création",
-      "lead": "Chaque atelier est pensé selon votre thème, la saison, la durée et le nombre de participants — de 8 à 670 personnes sur Lyon et toute la France.",
-      "centered": true,
-      "altBackground": false
+      "_template": "cardGrid"
     },
     {
-      "_template": "portfolio",
       "eyebrow": "Portfolio",
       "title": "Quelques réalisations & univers",
       "lead": "Un aperçu des ateliers végétaux, créations florales, cours d'aquarelle et scénographies imaginés pour des marques, collectivités et particuliers.",
@@ -185,10 +184,10 @@
           "imageAlt": "Atelier couronne de Noël en végétaux naturels",
           "imageCrop": "img-center"
         }
-      ]
+      ],
+      "_template": "portfolio"
     },
     {
-      "_template": "blogPreview",
       "eyebrow": "Le Journal & Blog",
       "title": "Les derniers ateliers & événements",
       "lead": "Retours en images sur les animations récentes, collaborations avec les collectivités et idées DIY autour du végétal et des saisons.",
@@ -215,23 +214,22 @@
           "imageAlt": "Suspensions oiseaux en métal doré embossé lors de l'animation à Salaise-sur-Sanne",
           "imageCrop": "img-center"
         }
-      ]
+      ],
+      "_template": "blogPreview"
     },
     {
-      "_template": "about",
       "eyebrow": "À propos",
       "title": "Céline Lunakim, créatrice d'instants poétiques depuis 2017",
       "image": "/assets/img/about-celine.webp",
       "imageAlt": "Préparation florale artisanale par Céline Lunakim lors d'un atelier à Lyon",
       "imageCrop": "img-center",
       "paragraphs": [
-        "C'est avec passion et création que j'imagine et anime vos ateliers DIY et décorations sur-mesure. Basée sur Lyon, je me déplace sur toute la France, sur demande, selon le type d'événement.",
-        "Prestataire de qualité depuis 2017, j'accompagne aussi bien les grandes enseignes, entreprises et agences événementielles que les collectivités et les particuliers, de 8 à 670 participants."
+        "C'est avec passion et création que nous imaginons et animons vos ateliers DIY. Basée sur Lyon, nous nous déplaçons sur toute la région Auvergne-Rhône-Alpes, sur demande, selon le type d'événement. Prestataire de qualité depuis 2017, nous accompagnons aussi bien les grandes enseignes, entreprises et agences événementielles que les collectivités et les particuliers."
       ],
       "stats": [
         {
-          "value": "2017",
-          "label": "Prestataire événementielle"
+          "value": "300",
+          "label": "Évènements réalisés"
         },
         {
           "value": "8 à 670",
@@ -245,7 +243,8 @@
       "ctaLabel": "Discutons de votre projet",
       "ctaHref": "contact.html",
       "ctaMailto": false,
-      "altBackground": true
+      "altBackground": true,
+      "_template": "about"
     }
   ]
 }
